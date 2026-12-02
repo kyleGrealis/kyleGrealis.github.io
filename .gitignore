@@ -18,3 +18,8 @@ search.json
 !/.agents/skills/update-cv/**
 !/.claude/
 !/.claude/skills
+
+# Vite / React
+node_modules/
+dist/
+.vite/

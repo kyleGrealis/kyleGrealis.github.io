@@ -1,0 +1,301 @@
+/* Registered custom properties for silky background easing across routes */
+@property --ambient-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b8956a;
+}
+
+@property --ambient-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5d6b7a;
+}
+
+@property --wash-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 155deg;
+}
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d4a977;
+}
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --font-sans: "Google Sans Flex", "Google Sans", system-ui, -apple-system,
+    sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --bg-canvas: light-dark(#f6f6f2, #0c0d11);
+  --bg-surface: light-dark(rgba(255, 255, 255, 0.78), rgba(20, 22, 29, 0.72));
+  --bg-surface-strong: light-dark(#ffffff, #151820);
+  --bg-pill: light-dark(rgba(255, 255, 255, 0.72), rgba(24, 27, 36, 0.72));
+  --bg-chip: light-dark(rgba(15, 23, 42, 0.06), rgba(255, 255, 255, 0.07));
+
+  --text-primary: light-dark(#14161b, #f2f4f8);
+  --text-secondary: light-dark(#4b5262, #a2aab8);
+  --text-muted: light-dark(#6c7384, #747d8f);
+
+  --border-subtle: light-dark(
+    rgba(15, 23, 42, 0.08),
+    rgba(255, 255, 255, 0.08)
+  );
+  --border-strong: light-dark(
+    rgba(15, 23, 42, 0.16),
+    rgba(255, 255, 255, 0.16)
+  );
+
+  --shadow-card: light-dark(
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.35)
+  );
+  --shadow-elevated: light-dark(
+    0 20px 50px -20px rgba(15, 23, 42, 0.18),
+    0 24px 60px -20px rgba(0, 0, 0, 0.65)
+  );
+
+  --ambient-opacity-1: light-dark(0.09, 0.11);
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  /* Default route palette (home): warm sandstone & studio slate */
+  --bg-canvas: light-dark(#f6f5f0, #0e0e10);
+  --ambient-1: #b8956a;
+  --ambient-2: #5d6b7a;
+  --wash-angle: 155deg;
+  --accent: light-dark(#9a6b3b, #d8ae7e);
+
+  /* Disable root snapshot so ambient stage eases live without snapping */
+  view-transition-name: none;
+}
+
+/* Route-driven atmospheres: subtle canvas tints + directional light wash */
+:root[data-route="home"] {
+  --bg-canvas: light-dark(#f6f5f0, #0e0e10);
+  --ambient-1: #b8956a;
+  --ambient-2: #5d6b7a;
+  --wash-angle: 155deg;
+  --accent: light-dark(#9a6b3b, #d8ae7e);
+}
+
+:root[data-route="lab"] {
+  --bg-canvas: light-dark(#f2f6f5, #0b1011);
+  --ambient-1: #2a9d82;
+  --ambient-2: #3b7da8;
+  --wash-angle: 220deg;
+  --accent: light-dark(#0d8f70, #5ce0bd);
+}
+
+:root[data-route="talks"] {
+  --bg-canvas: light-dark(#f8f4ef, #120e0d);
+  --ambient-1: #c96f53;
+  --ambient-2: #b88c4a;
+  --wash-angle: 120deg;
+  --accent: light-dark(#b84e30, #f09e7d);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: transparent;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Smooth directional ambient wash (no glowing corner blobs) */
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--wash-angle),
+    color-mix(in oklch, var(--ambient-1) 92%, transparent) 0%,
+    transparent 44%,
+    color-mix(in oklch, var(--ambient-2) 65%, transparent) 100%
+  );
+  opacity: var(--ambient-opacity-1);
+  transform: translateZ(0);
+  transition:
+    --ambient-1 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    --ambient-2 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    --wash-angle 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-stage {
+    transition: opacity 250ms ease;
+  }
+}
+
+/* View Transition for page content */
+.page-content {
+  view-transition-name: page-content;
+}
+
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(page-content) {
+  animation: page-fade-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(page-content) {
+  animation: page-fade-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Native top-layer modal dialog animations */
+dialog.lab-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(86dvh, 760px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-strong);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+dialog.lab-dialog::backdrop {
+  background-color: rgba(8, 10, 14, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.lab-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(12px) scale(0.97);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(8, 10, 14, 0.62);
+    backdrop-filter: blur(8px);
+
+    @starting-style {
+      background-color: rgba(8, 10, 14, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.lab-dialog,
+  dialog.lab-dialog::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
+/* Utility screen-reader text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

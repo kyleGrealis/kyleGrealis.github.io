@@ -2,8 +2,8 @@
 name: update-cv
 description: >-
   Audit, enrich, and rebuild Kyle Grealis's University of Miami Curriculum Vitae
-  (.docx and .pdf), sync the outputs to kylegrealis.com (static/files/ and
-  docs/static/files/), and archive copies in ~/Documents/outputs/ (brain-wiki).
+  (.docx and .pdf), sync the outputs to kylegrealis.com (public/static/files/),
+  and archive copies in ~/Documents/outputs/ (brain-wiki).
   Use when asked to update the CV, check for new publications/packages/talks,
   or sync CV files.
 user-invocable: true

@@ -498,8 +498,8 @@ def cmd_build(args: argparse.Namespace) -> None:
     template_path = Path(args.template)
     cv_data = json.loads(data_path.read_text(encoding="utf-8"))
 
-    out_docx = REPO_DIR / "static" / "files" / "KGrealis_cv.docx"
-    out_pdf = REPO_DIR / "static" / "files" / "KGrealis_cv.pdf"
+    out_docx = REPO_DIR / "public" / "static" / "files" / "KGrealis_cv.docx"
+    out_pdf = REPO_DIR / "public" / "static" / "files" / "KGrealis_cv.pdf"
 
     build_docx_from_json(cv_data, template_path, out_docx)
     convert_docx_to_pdf(out_docx, out_pdf)
@@ -518,23 +518,24 @@ def cmd_build(args: argparse.Namespace) -> None:
 
 
 def cmd_sync(args: argparse.Namespace) -> None:
-    src_docx = REPO_DIR / "static" / "files" / "KGrealis_cv.docx"
-    src_pdf = REPO_DIR / "static" / "files" / "KGrealis_cv.pdf"
+    src_docx = REPO_DIR / "public" / "static" / "files" / "KGrealis_cv.docx"
+    src_pdf = REPO_DIR / "public" / "static" / "files" / "KGrealis_cv.pdf"
     if not src_docx.exists() or not src_pdf.exists():
-        raise RuntimeError("Source CV files missing in static/files/; run `build` first.")
+        raise RuntimeError("Source CV files missing in public/static/files/; run `build` first.")
 
     today = datetime.date.today().isoformat()
-    docs_static_pdf = REPO_DIR / "docs" / "static" / "files" / "KGrealis_cv.pdf"
-    docs_static_pdf.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src_pdf, docs_static_pdf)
 
-    # Update cache-busting query string on index.qmd and docs/index.html
-    for qmd_or_html in [REPO_DIR / "index.qmd", REPO_DIR / "docs" / "index.html"]:
-        if qmd_or_html.exists():
-            txt = qmd_or_html.read_text(encoding="utf-8")
+    # Update cache-busting query string on React pages referencing the CV PDF
+    for tsx_file in [
+        REPO_DIR / "src" / "pages" / "Home.tsx",
+        REPO_DIR / "src" / "pages" / "Talks.tsx",
+        REPO_DIR / "src" / "components" / "Layout.tsx",
+    ]:
+        if tsx_file.exists():
+            txt = tsx_file.read_text(encoding="utf-8")
             updated = re.sub(r"/static/files/KGrealis_cv\.pdf(?:\?v=[0-9-]+)?", f"/static/files/KGrealis_cv.pdf?v={today}", txt)
             if updated != txt:
-                qmd_or_html.write_text(updated, encoding="utf-8")
+                tsx_file.write_text(updated, encoding="utf-8")
 
     # Copy to ~/Downloads
     dl_docx = DOWNLOADS_DIR / f"KGrealis_UM_CV_{today}.docx"
@@ -568,7 +569,7 @@ def cmd_sync(args: argparse.Namespace) -> None:
 
     report = {
         "synced_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "website_files": [str(src_docx), str(src_pdf), str(docs_static_pdf)],
+        "website_files": [str(src_docx), str(src_pdf)],
         "downloads_files": [str(dl_docx), str(dl_pdf), str(dl_main_pdf)],
         "brain_wiki_files": [str(brain_docx), str(brain_pdf)],
         "brain_wiki_pushed": brain_synced,
