@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { LAB_PROJECTS, type LabCategory, type LabProject } from "../data/lab";
+import { LAB_PROJECTS, type LabCategory, type LabProject } from "../content/lab";
 import { LabDialog } from "../components/LabDialog";
 
 const FILTERS: ("All" | LabCategory)[] = [

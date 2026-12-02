@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
-import type { LabProject } from "../data/lab";
+import type { LabProject } from "../content/lab";
 
 interface LabDialogProps {
   project: LabProject | null;

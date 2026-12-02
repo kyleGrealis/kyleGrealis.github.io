@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight, FileText, GraduationCap } from "lucide-react";
-import { TALKS } from "../data/lab";
+import { TALKS } from "../content/lab";
 
 export function Talks() {
   return (
