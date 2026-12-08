@@ -2,11 +2,6 @@
 
 All notable changes to `kylegrealis.com` are documented in this file.
 
-## [Unreleased]
-
-### Added
-- Project decision log (`DECISIONS.md`) and changelog (`CHANGELOG.md`).
-
 ## [2.0.0] - 2026-12-01
 
 ### Added
@@ -15,6 +10,7 @@ All notable changes to `kylegrealis.com` are documented in this file.
 - Route-reactive canvas tints, smooth `@property` directional ambient easing, and native View Transitions across Home, Lab, and Talks.
 - Filterable Lab showcase (`Agents`, `Edge & Infra`, `Open Source`) with native top-layer `<dialog>` architecture views and cross-browser fallbacks.
 - Editorial hairline Home index, per-route document titles, and scroll-aware frosted sticky header.
+- Project decision log (`DECISIONS.md`) and changelog (`CHANGELOG.md`).
 
 ### Changed
 - Migrated GitHub Actions Cloudflare Pages workflow (`.github/workflows/publish.yml`) from Quarto (`docs/`) to Node 22 + Vite (`dist/`).
