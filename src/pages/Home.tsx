@@ -6,7 +6,7 @@ const FOCUS_ITEMS = [
   {
     index: "01",
     title: "Agentic Dev Loops",
-    body: "Multi-persona Discord agent daemons, scoped MCP servers, and local-first Markdown knowledge graphs that run across my whole fleet.",
+    body: "Multi-persona Slack & Discord agent daemons, scoped MCP servers, and local-first Markdown knowledge graphs that run across my whole fleet.",
   },
   {
     index: "02",

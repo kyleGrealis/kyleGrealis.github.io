@@ -23,9 +23,13 @@ export function useViewNavigate() {
         flushSync(() => {
           navigate(to);
         });
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
 
-      transition.finished.finally(focusMain);
+      transition.finished.finally(() => {
+        const main = document.getElementById("main-content");
+        main?.focus({ preventScroll: true });
+      });
     },
     [navigate]
   );

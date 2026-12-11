@@ -159,6 +159,21 @@ export function LabDialog({ project, onClose }: LabDialogProps) {
           </h2>
           <p className="dialog-summary">{project.summary}</p>
 
+          {project.preview && (
+            <figure className="dialog-preview">
+              <img
+                src={project.preview.src}
+                alt={project.preview.alt}
+                width={project.preview.width}
+                height={project.preview.height}
+                decoding="async"
+              />
+              {project.preview.caption && (
+                <figcaption>{project.preview.caption}</figcaption>
+              )}
+            </figure>
+          )}
+
           <div className="dialog-section">
             <h3>How it works</h3>
             <p>{project.architecture}</p>
@@ -183,18 +198,22 @@ export function LabDialog({ project, onClose }: LabDialogProps) {
 
           {project.links && project.links.length > 0 && (
             <div className="dialog-actions">
-              {project.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="pill-btn primary"
-                >
-                  {link.label}
-                  <ArrowUpRight size={16} />
-                </a>
-              ))}
+              {project.links.map((link) => {
+                const isDownload = link.href.endsWith(".zip");
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target={isDownload ? undefined : "_blank"}
+                    rel={isDownload ? undefined : "noreferrer"}
+                    download={isDownload || undefined}
+                    className="pill-btn primary"
+                  >
+                    {link.label}
+                    <ArrowUpRight size={16} />
+                  </a>
+                );
+              })}
             </div>
           )}
         </div>

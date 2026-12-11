@@ -281,6 +281,27 @@
   color: var(--text-secondary);
 }
 
+.dialog-preview {
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dialog-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-chip);
+}
+
+.dialog-preview figcaption {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
 .dialog-section {
   margin-top: 1.5rem;
 }

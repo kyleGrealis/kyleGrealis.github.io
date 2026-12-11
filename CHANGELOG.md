@@ -2,6 +2,17 @@
 
 All notable changes to `kylegrealis.com` are documented in this file.
 
+## [Development]
+
+### Added
+- Added Linux-first `Grabby + talk-cleanup` Lab showcase entry with optional preview figure support in `LabDialog` and a direct `Talk Cleanup Skill` download button backed by `shared-agent-skills` rolling releases.
+
+### Changed
+- Updated legacy `agy-discord` references in Lab and Home to `agy-bridge` reflecting the Slack Bolt Socket Mode and Discord split.
+
+### Fixed
+- Eliminated Home/Lab route transition jumpiness by pinning `.site-header`, crossfading the `root` viewport 1:1, moving `scrollTo(0, 0)` inside `startViewTransition`, adding `scrollbar-gutter: stable`, and reserving explicit image dimensions in `LabDialog`.
+
 ## [2.0.0] - 2026-12-01
 
 ### Added

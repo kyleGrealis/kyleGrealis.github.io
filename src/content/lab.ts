@@ -10,25 +10,69 @@ export interface LabProject {
   highlights: string[];
   stack: string[];
   accentHue: string;
+  preview?: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    caption?: string;
+  };
   links?: { label: string; href: string }[];
 }
 
 export const LAB_PROJECTS: LabProject[] = [
   {
-    id: "agy-discord",
-    title: "agy-discord",
+    id: "grabby-talk-cleanup",
+    title: "Grabby + talk-cleanup",
+    category: "Open Source",
+    status: "Daily Driver",
+    summary:
+      "Subscription-free local capture and talk post-production: native Linux (Wayland) & macOS screenshot/recording app paired with an agent-driven Whisper + FFmpeg cleanup skill.",
+    architecture:
+      "Replaces paid screenshot editors and cloud video subscriptions ($300+/yr) with two local-first tools. Grabby captures, annotates, and records MP4/GIF clips natively on Linux/Wayland (Tauri v2 + grim/slurp/wf-recorder + PipeWire mic picker) and macOS (SwiftPM + ScreenCaptureKit + AVCaptureSession). The companion talk-cleanup agent skill denoises speech via DeepFilterNet3, normalizes loudness, transcribes with OS-native Whisper (whisper-ctranslate2 on Linux, mlx-whisper on Apple Silicon), generates a zero-dependency interactive review.html A/B deck, and renders crossfaded final cuts with re-synced captions.",
+    highlights: [
+      "Dual native apps (Linux Tauri v2/Wayland + macOS SwiftPM menu-bar app) with zero Electron bloat",
+      "Annotation suite (step badges, arrows, callouts, blur, spotlight, custom frame gradients) plus MP4/GIF recording",
+      "Local agent post-production: DeepFilterNet3 denoising, interactive review.html A/B cut deck, and FFmpeg crossfade export",
+      "Click 'Talk Cleanup Skill' below to download talk-cleanup.zip, unzip it, and place the talk-cleanup/ folder in your agent's skills directory (for example, ~/.gemini/config/skills/ for Gemini / Antigravity, or ~/.claude/skills/), then invoke /talk-cleanup <video>",
+    ],
+    stack: ["Rust", "Tauri v2", "Swift", "FFmpeg", "Whisper"],
+    accentHue: "#a855f7",
+    preview: {
+      src: "/images/grabby-talk-cleanup.jpg",
+      alt: "Grabby-annotated talk-cleanup interactive review deck showing edited video preview, cleaned vs. raw A/B audio players, and original source recording",
+      width: 2000,
+      height: 1062,
+      caption:
+        "Annotated with Grabby itself: the local talk-cleanup review.html deck generated from a Grabby screen recording.",
+    },
+    links: [
+      { label: "Grabby on GitHub", href: "https://github.com/kyleGrealis/grabby" },
+      {
+        label: "Latest Release",
+        href: "https://github.com/kyleGrealis/grabby/releases/latest",
+      },
+      {
+        label: "Talk Cleanup Skill",
+        href: "https://github.com/kyleGrealis/shared-agent-skills/releases/latest/download/talk-cleanup.zip",
+      },
+    ],
+  },
+  {
+    id: "agy-bridge",
+    title: "agy-bridge",
     category: "Agents",
     status: "Daily Driver",
     summary:
-      "Dual-persona Discord agent daemon running headless on a Raspberry Pi 5 with isolated MCP tool profiles and edit-in-place streaming.",
+      "Multi-persona Slack & Discord agent daemon running headless on a Raspberry Pi 5 with isolated MCP tool profiles and edit-in-place streaming.",
     architecture:
-      "Built as a persistent systemd service on NixOS (piMitters). Two distinct bot personas share a fleet-synced working memory layer while enforcing strict per-channel MCP boundaries, always-warm worker sessions, and slash-command controls.",
+      "Built as a persistent Node/TypeScript systemd service on NixOS (piMitters). Connects to Slack via Bolt Socket Mode for always-on personal/ops workflows and Discord for dedicated personas, sharing a fleet-synced working memory layer with strict per-channel MCP boundaries, pre-warmed worker sessions, and automated daily briefs.",
     highlights: [
-      "Always-warm worker sessions with live edit-in-place message streaming",
-      "Isolated MCP server profiles per persona so ops tools stay scoped",
-      "Two-tier memory synced across Discord, macOS, and Linux workstations",
+      "Always-warm Slack Socket Mode and Discord sessions with live edit-in-place streaming",
+      "Isolated MCP server profiles per persona so ops and personal tools stay scoped",
+      "Two-tier memory synced across Slack, Linux, and macOS workstations",
     ],
-    stack: ["TypeScript", "Discord API", "MCP", "NixOS", "systemd"],
+    stack: ["TypeScript", "Slack Bolt", "MCP", "NixOS", "systemd"],
     accentHue: "#22b892",
   },
   {
